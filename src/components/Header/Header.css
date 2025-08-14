@@ -1,0 +1,622 @@
+/* ===== HEADER MAIN CONTAINER ===== */
+.header {
+  background: white;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid #e5e5e5;
+  overflow: visible !important; /* Prevent clipping of elements */
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  overflow: visible !important; /* Ensure container doesn't clip elements */
+}
+
+/* ===== HEADER CONTENT LAYOUT ===== */
+.header-content {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 15px 0;
+  position: relative;
+  overflow: visible !important;
+  width: 100%;
+  min-height: 60px; /* Ensure adequate height */
+}
+
+/* ===== LOGO SECTION (LEFT SIDE) ===== */
+.header-logo {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+.logo-link {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.logo-text {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #d4af37;
+  margin: 0;
+  line-height: 1;
+  background: linear-gradient(135deg, #d4af37, #b8941f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 2px 4px rgba(212, 175, 55, 0.2);
+  transition: all 0.3s ease;
+}
+
+.logo-tagline {
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 500;
+  margin-top: -2px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ===== NAVIGATION (CENTER) ===== */
+.desktop-navigation {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.nav-link {
+  color: #2c3e50;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 10px 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: #d4af37;
+  background: rgba(212, 175, 55, 0.1);
+  transform: translateY(-2px);
+}
+
+/* ===== HEADER ACTIONS (RIGHT SIDE) - WISHLIST FIX ===== */
+.header-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 20px !important;
+  flex: 0 0 auto !important;
+  position: relative !important; /* Contain all positioned elements */
+  z-index: 100 !important; /* High z-index for proper stacking */
+  margin-left: auto; /* Push to right side */
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+/* ===== WISHLIST BUTTON - COMPLETE FIX ===== */
+.action-btn,
+.header-actions a,
+.header-actions .action-btn,
+.wishlist-btn,
+.wishlist-action,
+.header-actions a[href="/wishlist"],
+.header-actions .action-btn[title="Wishlist"] {
+  /* Reset all positioning */
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  
+  /* Size and spacing */
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  
+  /* Reset margins and padding */
+  margin: 0 !important;
+  padding: 0 !important;
+  
+  /* Remove any transforms or offsets */
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  
+  /* Visual styling */
+  background: #f8f9fa;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  color: #2c3e50;
+  text-decoration: none;
+  cursor: pointer;
+  
+  /* Stacking and interaction */
+  z-index: 10 !important;
+  overflow: visible !important;
+  
+  /* Smooth transitions */
+  transition: all 0.3s ease;
+  
+  /* Prevent flex shrinking */
+  flex-shrink: 0 !important;
+}
+
+/* ===== WISHLIST BUTTON HOVER EFFECTS ===== */
+.action-btn:hover,
+.header-actions a:hover,
+.wishlist-action:hover {
+  background: #d4af37 !important;
+  color: white !important;
+  transform: translateY(-3px) !important;
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4) !important;
+  border-color: #d4af37 !important;
+}
+
+/* ===== WISHLIST ICON STYLING ===== */
+.action-icon {
+  font-size: 1.8rem !important;
+  transition: all 0.3s ease;
+  color: inherit;
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== WISHLIST BADGE POSITIONING ===== */
+.badge {
+  position: absolute !important;
+  top: -6px !important;
+  right: -6px !important;
+  background: #e74c3c !important;
+  color: white !important;
+  border-radius: 50% !important;
+  width: 22px !important;
+  height: 22px !important;
+  font-size: 0.75rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-weight: 700 !important;
+  border: 2px solid white !important;
+  box-shadow: 0 2px 8px rgba(231, 76, 60, 0.3) !important;
+  z-index: 3 !important; /* Above the button */
+  line-height: 1 !important;
+}
+
+/* ===== USER ACCOUNT DROPDOWN ===== */
+.user-account {
+  position: relative !important;
+  z-index: 20;
+}
+
+.user-dropdown {
+  position: relative !important;
+}
+
+.user-btn {
+  background: #d4af37 !important;
+  color: white !important;
+}
+
+.user-btn:hover {
+  background: #b8941f !important;
+}
+
+.dropdown-menu {
+  position: absolute !important;
+  top: 100% !important;
+  right: 0 !important;
+  background: white;
+  min-width: 220px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  padding: 20px 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-15px);
+  transition: all 0.3s ease;
+  border: 1px solid #e5e5e5;
+  z-index: 1001 !important;
+}
+
+.user-dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* ===== RESPONSIVE FIXES ===== */
+@media (max-width: 1200px) {
+  .header-actions {
+    gap: 18px !important;
+  }
+  
+  .action-btn {
+    width: 45px !important;
+    height: 45px !important;
+    min-width: 45px !important;
+    min-height: 45px !important;
+  }
+  
+  .action-icon {
+    font-size: 1.6rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-actions {
+    gap: 15px !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .action-btn {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+  }
+
+  .action-icon {
+    font-size: 1.4rem !important;
+  }
+
+  .badge {
+    width: 18px !important;
+    height: 18px !important;
+    font-size: 0.7rem !important;
+    top: -4px !important;
+    right: -4px !important;
+  }
+  
+  /* Hide desktop navigation on mobile */
+  .desktop-navigation {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-content {
+    padding: 10px 0;
+  }
+
+  .header-actions {
+    gap: 12px !important;
+  }
+
+  .action-btn {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+  }
+
+  .action-icon {
+    font-size: 1.2rem !important;
+  }
+
+  .badge {
+    width: 16px !important;
+    height: 16px !important;
+    font-size: 0.6rem !important;
+    top: -3px !important;
+    right: -3px !important;
+  }
+}
+
+/* ===== DEBUG AND OVERRIDE STYLES ===== */
+/* Remove any external positioning that might cause issues */
+.header .header-actions > *,
+.header-actions > a,
+.header-actions > div,
+.header-actions > button {
+  position: relative !important;
+  float: none !important;
+}
+
+/* Ensure all header elements stay within bounds */
+.header,
+.header-content,
+.header-actions,
+.header-logo {
+  overflow: visible !important;
+}
+
+/* Fix any potential flexbox issues */
+.header-content {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+}
+
+.header-actions {
+  display: flex !important;
+  align-items: center !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+}
+
+/* ===== ACCESSIBILITY AND FOCUS STATES ===== */
+.action-btn:focus,
+.wishlist-action:focus {
+  outline: 2px solid #d4af37 !important;
+  outline-offset: 2px !important;
+  border-radius: 50% !important;
+}
+
+/* ===== LOADING AND ANIMATION STATES ===== */
+.header-actions.loading .action-btn {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+@keyframes wishlistPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.action-btn.active {
+  animation: wishlistPulse 2s infinite;
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  .header-actions {
+    display: none !important;
+  }
+}
+
+/* ===== HIGH DPI / RETINA DISPLAYS ===== */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .action-icon {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+/* ===== INCREASED WISHLIST BADGE SIZE - COMPLETE FIX ===== */
+.badge {
+  /* Increased size from 22px to 32px */
+  position: absolute !important;
+  top: -8px !important;  /* Adjusted position for larger badge */
+  right: -8px !important;
+  background: #e74c3c !important;
+  color: white !important;
+  border-radius: 50% !important;
+  
+  /* NEW LARGER SIZE */
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  
+  /* Typography for larger badge */
+  font-size: 1rem !important;  /* Increased from 0.75rem */
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  
+  /* Flexbox centering for perfect alignment */
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  
+  /* Enhanced styling */
+  border: 3px solid white !important;  /* Increased border for visibility */
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.4) !important;
+  z-index: 5 !important;
+  
+  /* Smooth transitions */
+  transition: all 0.3s ease !important;
+  
+  /* Ensure proper box sizing */
+  box-sizing: border-box !important;
+}
+
+/* ===== BADGE HOVER EFFECTS ===== */
+.badge:hover,
+.action-btn:hover .badge {
+  transform: scale(1.1) !important;
+  box-shadow: 0 6px 20px rgba(231, 76, 60, 0.6) !important;
+  background: #c0392b !important;
+}
+
+/* ===== RESPONSIVE BADGE SIZES ===== */
+/* Large Desktop (1920px+) */
+@media (min-width: 1920px) {
+  .badge {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    font-size: 1.1rem !important;
+    top: -10px !important;
+    right: -10px !important;
+  }
+}
+
+/* Desktop (1200px - 1919px) */
+@media (min-width: 1200px) and (max-width: 1919px) {
+  .badge {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+    font-size: 0.95rem !important;
+    top: -8px !important;
+    right: -8px !important;
+  }
+}
+
+/* Laptop (992px - 1199px) */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .badge {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+    font-size: 0.9rem !important;
+    top: -7px !important;
+    right: -7px !important;
+  }
+}
+
+/* Tablet (768px - 991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+  .badge {
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 26px !important;
+    min-height: 26px !important;
+    font-size: 0.85rem !important;
+    top: -6px !important;
+    right: -6px !important;
+    border-width: 2px !important;
+  }
+}
+
+/* Mobile Large (576px - 767px) */
+@media (min-width: 576px) and (max-width: 767px) {
+  .badge {
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px !important;
+    min-height: 24px !important;
+    font-size: 0.8rem !important;
+    top: -5px !important;
+    right: -5px !important;
+    border-width: 2px !important;
+  }
+}
+
+/* Mobile Small (480px - 575px) */
+@media (max-width: 479px) {
+  .badge {
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    min-height: 22px !important;
+    font-size: 0.75rem !important;
+    top: -4px !important;
+    right: -4px !important;
+    border-width: 2px !important;
+  }
+}
+
+/* ===== ENSURE BADGE FITS PROPERLY ON ACTION BUTTON ===== */
+.action-btn {
+  position: relative !important;
+  overflow: visible !important;  /* Allow badge to extend outside button */
+}
+
+/* ===== ENHANCED BADGE FOR HIGH NUMBERS ===== */
+/* For badges with numbers 10-99 */
+.badge[data-count]:not([data-count="0"]):not([data-count="1"]):not([data-count="2"]):not([data-count="3"]):not([data-count="4"]):not([data-count="5"]):not([data-count="6"]):not([data-count="7"]):not([data-count="8"]):not([data-count="9"]) {
+  padding: 0 2px !important;
+  min-width: 32px !important;
+}
+
+/* For badges with numbers 100+ */
+.badge.large-number {
+  padding: 0 4px !important;
+  min-width: 40px !important;
+  border-radius: 20px !important;  /* More oval for larger numbers */
+  font-size: 0.85rem !important;
+}
+
+/* ===== PULSE ANIMATION FOR NEW ITEMS ===== */
+@keyframes badgePulse {
+  0%, 100% { 
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% { 
+    transform: scale(1.15);
+    opacity: 0.8;
+  }
+}
+
+.badge.new-item {
+  animation: badgePulse 2s infinite !important;
+}
+
+/* ===== BADGE COLOR VARIATIONS ===== */
+.badge.wishlist-badge {
+  background: #e74c3c !important;  /* Red for wishlist */
+}
+
+.badge.cart-badge {
+  background: #d4af37 !important;  /* Gold for cart */
+}
+
+.badge.notification-badge {
+  background: #3498db !important;  /* Blue for notifications */
+}
+
+/* ===== ACCESSIBILITY IMPROVEMENTS ===== */
+.badge:focus {
+  outline: 2px solid #ffffff !important;
+  outline-offset: 2px !important;
+}
+
+/* ===== HIGH CONTRAST MODE ===== */
+@media (prefers-contrast: high) {
+  .badge {
+    border-width: 4px !important;
+    font-weight: 900 !important;
+  }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  .badge {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 1px solid #000000 !important;
+    box-shadow: none !important;
+  }
+}
+
+/* ===== DARK MODE SUPPORT ===== */
+@media (prefers-color-scheme: dark) {
+  .badge {
+    border-color: #2c3e50 !important;
+  }
+}
+
+/* ===== REDUCED MOTION SUPPORT ===== */
+@media (prefers-reduced-motion: reduce) {
+  .badge {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ===== ENSURE BADGE STAYS CIRCULAR ===== */
+.badge::before {
+  content: '';
+  display: block;
+  width: 0;
+  height: 0;
+  padding-bottom: 100%;  /* Creates 1:1 aspect ratio */
+}
+
+.badge > * {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}

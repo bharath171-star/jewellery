@@ -1,0 +1,225 @@
+/* Enhanced Pagination Styles */
+.pagination-wrapper {
+  margin-top: 60px;
+  padding: 40px 0;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.pagination-info {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+  color: #666;
+  font-weight: 500;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pagination-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  color: #666;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.pagination-btn:hover:not(.disabled) {
+  background: #d4af37;
+  color: white;
+  border-color: #d4af37;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+}
+
+.pagination-btn.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.pagination-list {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 8px;
+}
+
+.pagination-item {
+  display: flex;
+}
+
+.pagination-number {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  color: #666;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.pagination-number:hover {
+  background: #f8f9fa;
+  border-color: #d4af37;
+  color: #d4af37;
+  transform: translateY(-2px);
+}
+
+.pagination-number.active {
+  background: linear-gradient(135deg, #d4af37, #b8941f);
+  color: white;
+  border-color: #d4af37;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+  transform: translateY(-2px) scale(1.1);
+}
+
+.pagination-ellipsis {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-weight: 600;
+}
+
+/* Enhanced Previous/Next Buttons */
+.pagination-btn.prev {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+}
+
+.pagination-btn.next {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+}
+
+.pagination-btn.prev:hover:not(.disabled),
+.pagination-btn.next:hover:not(.disabled) {
+  background: linear-gradient(135deg, #d4af37, #b8941f);
+}
+
+/* Animation for page numbers */
+@keyframes pageSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pagination-number {
+  animation: pageSlideIn 0.3s ease;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .pagination-wrapper {
+    padding: 30px 20px;
+    margin-top: 40px;
+  }
+  
+  .pagination {
+    gap: 6px;
+  }
+  
+  .pagination-btn {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+  
+  .pagination-number {
+    width: 40px;
+    height: 40px;
+    font-size: 0.9rem;
+  }
+  
+  .pagination-ellipsis {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pagination {
+    gap: 4px;
+  }
+  
+  .pagination-btn {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+  
+  .pagination-btn span {
+    display: none; /* Hide text, show only icons on mobile */
+  }
+  
+  .pagination-number {
+    width: 35px;
+    height: 35px;
+    font-size: 0.85rem;
+  }
+  
+  .pagination-ellipsis {
+    width: 35px;
+    height: 35px;
+  }
+  
+  .pagination-info {
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+}
+
+/* Hover effects for better UX */
+.pagination-wrapper:hover .pagination-number:not(.active):not(:hover) {
+  opacity: 0.7;
+  transform: scale(0.95);
+}
+
+/* Focus states for accessibility */
+.pagination-number:focus,
+.pagination-btn:focus {
+  outline: 3px solid rgba(212, 175, 55, 0.3);
+  outline-offset: 2px;
+}
+
+/* Loading state */
+.pagination.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Page transition effect */
+.pagination-transition {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.pagination-transition.loaded {
+  opacity: 1;
+}
